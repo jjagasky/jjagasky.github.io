@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7EE">
+<title>블루스카이의 링크 모음 | 국내여행·재테크 도구·템플릿</title>
+<meta name="description" content="국내여행 명소 한 컷 @jjagasky의 링크 모음. 여행·숙소 예약, 직장인 절세·재테크 무료 도구, 엑셀·PDF 템플릿과 K-Folklore 배경화면을 한곳에서.">
+<meta property="og:title" content="블루스카이의 링크 모음 | 국내여행·재테크 도구·템플릿">
+<meta property="og:description" content="여행·숙소 예약, 직장인 절세·재테크 무료 도구, 엑셀·PDF 템플릿을 한곳에 모았어요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jjagasky.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://jjagasky.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="블루스카이의 링크 모음">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블루스카이의 링크 모음">
+<meta name="twitter:description" content="여행·숙소 예약, 직장인 절세·재테크 무료 도구, 엑셀·PDF 템플릿을 한곳에 모았어요.">
+<meta name="twitter:image" content="https://jjagasky.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E4682E'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='sans-serif' font-weight='800' fill='%23fff'%3E%EB%B8%94%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF7EE;
+    --bg2:#FFEFDF;
+    --card:#FFFFFF;
+    --ink:#2B211B;
+    --sub:#6D5D52;
+    --line:#F1E2D2;
+    --accent:#E4682E;
+    --accent-deep:#C24F19;
+    --accent-soft:#FFEFE4;
+    --teal:#1F7A6D;
+    --teal-soft:#E6F4F0;
+    --shadow:0 5px 18px rgba(120,80,40,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none !important}}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 480px at 50% -140px, var(--bg2) 0%, rgba(255,239,223,0) 70%),
+      var(--bg);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:28px 16px calc(36px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  .hero{text-align:center;padding:6px 4px 18px}
+  .avatar{
+    width:72px;height:72px;margin:0 auto 12px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#F2884B 0%,#E4682E 55%,#C94F1C 100%);
+    color:#fff;font-weight:800;font-size:28px;letter-spacing:-.02em;
+    box-shadow:0 8px 20px rgba(228,104,46,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  h1{margin:0;font-size:24px;line-height:1.3;font-weight:800;letter-spacing:-.02em}
+  .handle{margin:6px 0 0;font-size:14px;font-weight:500;color:var(--accent-deep)}
+  .tagline{margin:10px auto 0;max-width:340px;font-size:14.5px;color:var(--sub);line-height:1.6}
+
+  /* ---------- notice ---------- */
+  .notice{
+    margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.72);font-size:12px;line-height:1.6;color:var(--sub);
+  }
+  .notice p{margin:0}
+  .notice p + p{margin-top:4px}
+  .notice b{color:var(--ink);font-weight:700;margin-right:4px}
+
+  /* ---------- sticky category pills ---------- */
+  .pills{
+    position:sticky;top:0;z-index:10;
+    display:flex;gap:8px;margin:0 -16px 20px;padding:10px 16px;
+    overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    background:linear-gradient(180deg, rgba(255,247,238,.96) 72%, rgba(255,247,238,0));
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .pills::-webkit-scrollbar{display:none}
+  .pills a{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);text-decoration:none;
+    font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+    box-shadow:0 2px 6px rgba(120,80,40,.05);
+  }
+  .pills a:active{background:var(--accent-soft);border-color:#F5C9AE}
+
+  /* ---------- sections ---------- */
+  .sec{margin:0 0 28px;scroll-margin-top:64px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+  h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .sec-note{font-size:11.5px;color:var(--sub);font-weight:500;white-space:nowrap}
+  h3.sub{
+    margin:14px 2px 8px;font-size:13px;font-weight:700;color:var(--sub);
+    letter-spacing:-.01em;display:flex;align-items:center;gap:6px;
+  }
+  h3.sub::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec > h3.sub:first-of-type{margin-top:2px}
+  .disclosure{
+    margin:0 0 4px;padding:9px 12px;border-radius:12px;
+    background:var(--accent-soft);color:#7A3A14;font-size:12px;line-height:1.55;font-weight:500;
+  }
+
+  /* ---------- cards ---------- */
+  .cards{display:flex;flex-direction:column;gap:8px}
+  a.card{
+    display:flex;align-items:center;gap:12px;
+    padding:12px 12px 12px 12px;min-height:64px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    color:inherit;text-decoration:none;box-shadow:var(--shadow);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  a.card:active{transform:scale(.985);border-color:#F3C9AE;box-shadow:0 2px 8px rgba(120,80,40,.08)}
+  a.card:focus-visible{outline:3px solid rgba(228,104,46,.45);outline-offset:2px}
+  .ico{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;line-height:1;background:var(--tint,#FFF0E4);
+  }
+  .txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .ttl{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15.5px;font-weight:700;letter-spacing:-.015em;line-height:1.35}
+  .desc{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .desc .tag{margin-right:5px}
+  .tag{
+    display:inline-block;padding:1px 6px;border-radius:6px;
+    font-size:10.5px;font-weight:700;letter-spacing:0;line-height:1.5;vertical-align:1px;
+  }
+  .tag.free{background:var(--teal-soft);color:var(--teal)}
+  .tag.aff{background:#FFF0E4;color:var(--accent-deep)}
+  .tag.price{background:#FFF4D6;color:#8A5A00}
+  .tag.usd{background:#EDF3FF;color:#2B55A8}
+  .tag.app{background:#F1ECFF;color:#5B3CB8}
+  .chev{flex:0 0 auto;color:#C2AD9C;font-size:20px;line-height:1;font-weight:400;margin-left:-2px}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:11.5px;line-height:1.65}
+  footer p{margin:0}
+  footer p + p{margin-top:6px}
+  footer .brand{font-weight:700;color:var(--ink)}
+
+  @media (min-width:520px){
+    .wrap{padding-top:40px}
+    a.card:hover{border-color:#F1C7A8;box-shadow:0 8px 22px rgba(120,80,40,.1)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="avatar" aria-hidden="true">블</div>
+    <h1>블루스카이의 링크 모음</h1>
+    <p class="handle">@jjagasky · 국내여행 명소 &amp; 힐링 한 컷</p>
+    <p class="tagline">릴스에 담았던 여행지, 직장인 재테크 도구와 템플릿을 한곳에 모았어요.</p>
+  </header>
+
+  <aside class="notice" aria-label="제휴 링크 안내">
+    <p><b>안내</b>이 페이지에는 제휴(어필리에이트) 링크가 포함되어 있어요. 링크를 통해 구매·예약하시면 상품 가격에는 영향 없이 일정액의 수수료를 받을 수 있습니다.</p>
+    <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>여행·숙소 예약 링크는 세시간전 제휴 링크를 이용하고 있어요.</p>
+  </aside>
+
+  <nav class="pills" aria-label="바로가기">
+    <a href="#travel">✈️ 여행·숙소</a>
+    <a href="#picks">🛍️ 추천템</a>
+    <a href="#tools">🧮 무료 도구</a>
+    <a href="#templates">📑 템플릿</a>
+    <a href="#wallpaper">🌙 배경화면</a>
+    <a href="#channels">📺 채널</a>
+  </nav>
+
+  <!-- 1. 여행·숙소 예약 (세시간전) -->
+  <section class="sec" id="travel" aria-labelledby="travel-h">
+    <div class="sec-head">
+      <h2 id="travel-h">✈️ 여행·숙소 예약</h2>
+      <span class="sec-note">세시간전 제휴</span>
+    </div>
+
+    <h3 class="sub">국내여행</h3>
+    <div class="cards">
+      <a class="card" href="https://3ha.in/r/1159081" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">🏨</span>
+        <span class="txt">
+          <span class="ttl">남해 라피스 호텔</span>
+          <span class="desc">보리암 다녀오며 하루 묵기 좋은 남해 숙소</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159085" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">🏯</span>
+        <span class="txt">
+          <span class="ttl">전주 한옥마을 이화고택</span>
+          <span class="desc">한옥마을 안에서 묵는 전통 한옥 스테이</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159186" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#FFF4D6" aria-hidden="true">🌅</span>
+        <span class="txt">
+          <span class="ttl">포항 호미곶 태양&amp;바다카라반</span>
+          <span class="desc">호미곶 해맞이 보기 좋은 바다 카라반</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159170" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#EAF3FF" aria-hidden="true">🏡</span>
+        <span class="txt">
+          <span class="ttl">가평 남이섬 주변 숙소 검색</span>
+          <span class="desc">남이섬·아침고요수목원 다녀올 때</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159123" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#EDF3FF" aria-hidden="true">🚢</span>
+        <span class="txt">
+          <span class="ttl">여수 미남크루즈 <span class="tag app">모바일 앱 예약만 적립</span></span>
+          <span class="desc">여수 오동도·밤바다를 보는 크루즈</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159196" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">🌊</span>
+        <span class="txt">
+          <span class="ttl">울산 롯데 호텔</span>
+          <span class="desc">대왕암공원 출렁다리 여행과 함께</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <h3 class="sub">해외여행 · 푸꾸옥</h3>
+    <div class="cards">
+      <a class="card" href="https://3ha.in/r/1159093" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">🏖️</span>
+        <span class="txt">
+          <span class="ttl">풀만 푸꾸옥 비치 리조트</span>
+          <span class="desc">푸꾸옥 바다 앞에 자리한 리조트</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159102" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#F1ECFF" aria-hidden="true">🎡</span>
+        <span class="txt">
+          <span class="ttl">푸꾸옥 빈원더스 입장권</span>
+          <span class="desc">테마파크·워터파크 입장권 미리 예약</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159107" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">🌴</span>
+        <span class="txt">
+          <span class="ttl">윈덤 그랜드 푸꾸옥</span>
+          <span class="desc">푸꾸옥 섬에서 묵기 좋은 리조트</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://3ha.in/r/1159117" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#EAF3FF" aria-hidden="true">📶</span>
+        <span class="txt">
+          <span class="ttl">유심사 유심·eSIM 할인 페이지</span>
+          <span class="desc">해외여행 유심·eSIM 전용 할인 링크</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. 여행·직장인 추천템 (쿠팡 파트너스) -->
+  <section class="sec" id="picks" aria-labelledby="picks-h">
+    <div class="sec-head">
+      <h2 id="picks-h">🛍️ 여행·직장인 추천템</h2>
+      <span class="sec-note">쿠팡 파트너스</span>
+    </div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+
+    <h3 class="sub">여행·나들이에 챙기면 좋은 것</h3>
+    <div class="cards">
+      <a class="card" href="https://link.coupang.com/a/jIkIr2REvk" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">🔋</span>
+        <span class="txt">
+          <span class="ttl">보조배터리 20000mAh 맥세이프</span>
+          <span class="desc">하루 종일 지도·사진을 찍어도 배터리 걱정 덜기</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://link.coupang.com/a/jIkJdkdcLA" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">🚗</span>
+        <span class="txt">
+          <span class="ttl">차량용 무선충전 거치대</span>
+          <span class="desc">운전하며 내비 볼 때 충전까지 한 번에</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://link.coupang.com/a/jIkJXi7F2O" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#FFF4D6" aria-hidden="true">🧳</span>
+        <span class="txt">
+          <span class="ttl">기내용 캐리어 20인치</span>
+          <span class="desc">2박 3일 짧은 여행·기내 반입용으로</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <h3 class="sub">직장인 책상 옆에 두면 좋은 것</h3>
+    <div class="cards">
+      <a class="card" href="https://link.coupang.com/a/jIkKK064HY" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#EAF3FF" aria-hidden="true">📚</span>
+        <span class="txt">
+          <span class="ttl">연말정산 절세 재테크 책 베스트셀러</span>
+          <span class="desc">연말정산·세액공제 헷갈릴 때 펼쳐 보기 좋은 책</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://link.coupang.com/a/jIkLwiEnOm" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#F1ECFF" aria-hidden="true">🖱️</span>
+        <span class="txt">
+          <span class="ttl">버티컬 마우스 무선</span>
+          <span class="desc">하루 종일 컴퓨터 앞에 앉는 직장인 손목에</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://link.coupang.com/a/jIkMdPN3FQ" target="_blank" rel="noopener nofollow sponsored">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">🖥️</span>
+        <span class="txt">
+          <span class="ttl">싱글 모니터 암</span>
+          <span class="desc">모니터 높이를 눈높이에 맞춰 책상 정리까지</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. 직장인 절세·재테크 도구 (무료) -->
+  <section class="sec" id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <h2 id="tools-h">🧮 직장인 절세·재테크 도구</h2>
+      <span class="sec-note">전부 무료 · 로그인 없이</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.jjagasky.com/p/tax-guard.html" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">🛡️</span>
+        <span class="txt">
+          <span class="ttl">건보료 피부양자·미국주식 양도세 방어 계산기</span>
+          <span class="desc"><span class="tag free">무료</span>건강보험료 피부양자 요건과 미국주식 양도세를 미리 확인</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.jjagasky.com/p/dsr2026.html" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">🧮</span>
+        <span class="txt">
+          <span class="ttl">직장인 금융 통합 계산기</span>
+          <span class="desc"><span class="tag free">무료</span>주담대 DSR·연봉 실수령·연말정산 환급까지 한 번에</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.jjagasky.com/p/irp.html" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFF4D6" aria-hidden="true">💰</span>
+        <span class="txt">
+          <span class="ttl">퇴직금·IRP 절세 계산기</span>
+          <span class="desc"><span class="tag free">무료</span>퇴직금 1억 원 vs IRP 60일, 유리한 쪽 비교</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.jjagasky.com/p/2025.html" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#F1ECFF" aria-hidden="true">💊</span>
+        <span class="txt">
+          <span class="ttl">영양제 중복 성분 체크기</span>
+          <span class="desc"><span class="tag free">무료</span>먹는 영양제 성분이 겹치는지 확인해 보기</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.jjagasky.com/p/pdf.html" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#EAF3FF" aria-hidden="true">🖨️</span>
+        <span class="txt">
+          <span class="ttl">가족여행·방학 루틴표 인쇄용 PDF 생성기</span>
+          <span class="desc"><span class="tag free">무료</span>체크리스트·활동지를 바로 인쇄용 PDF로</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. 엑셀·PDF 템플릿 (래피드) -->
+  <section class="sec" id="templates" aria-labelledby="templates-h">
+    <div class="sec-head">
+      <h2 id="templates-h">📑 엑셀·PDF 템플릿</h2>
+      <span class="sec-note">래피드 · 디지털 상품</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.latpeed.com/products/Mwnuv" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">📊</span>
+        <span class="txt">
+          <span class="ttl">2027 직장인 월급 실수령·연말정산·IRP 절세 계산기</span>
+          <span class="desc"><span class="tag price">3,900원</span>엑셀 템플릿 · 국민연금 10% 반영</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.latpeed.com/products/CGRxN" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFF4D6" aria-hidden="true">✏️</span>
+        <span class="txt">
+          <span class="ttl">2027 겨울방학·설날 초등 활동지 세트</span>
+          <span class="desc"><span class="tag price">2,900원</span>인쇄용 PDF 6쪽 · 퀴즈 15문항·용돈기입장·루틴표</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.latpeed.com/products/N7fXO" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">📈</span>
+        <span class="txt">
+          <span class="ttl">224일선 스윙 매매일지 + 월별 배당금 캘린더</span>
+          <span class="desc"><span class="tag price">5,900원</span>엑셀 템플릿 · 구글시트 호환</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. K-Folklore 배경화면 팩 -->
+  <section class="sec" id="wallpaper" aria-labelledby="wallpaper-h">
+    <div class="sec-head">
+      <h2 id="wallpaper-h">🌙 K-Folklore 배경화면</h2>
+      <span class="sec-note">Gumroad · 디지털 상품</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://jagasky.gumroad.com/l/k-folklore-wallpapers" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#EDE9FF" aria-hidden="true">🌙</span>
+        <span class="txt">
+          <span class="ttl">K-Folklore After Dark — 배경화면 10종</span>
+          <span class="desc"><span class="tag usd">$3.99</span>한국 설화를 담은 PC·모바일 배경화면 20장</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. 채널 바로가기 -->
+  <section class="sec" id="channels" aria-labelledby="channels-h">
+    <div class="sec-head">
+      <h2 id="channels-h">📺 채널 바로가기</h2>
+      <span class="sec-note">@jjagasky</span>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.instagram.com/jjagasky/" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFF0E4" aria-hidden="true">📸</span>
+        <span class="txt">
+          <span class="ttl">Instagram @jjagasky</span>
+          <span class="desc">국내여행 명소와 힐링 한 컷 릴스</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.threads.com/@jjagasky" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#EAF3FF" aria-hidden="true">🧵</span>
+        <span class="txt">
+          <span class="ttl">Threads @jjagasky</span>
+          <span class="desc">여행 팁과 일상 한 줄</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/@%EC%9C%A4%EC%A7%84%EC%98%81-m1h" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFE9E7" aria-hidden="true">▶️</span>
+        <span class="txt">
+          <span class="ttl">YouTube 슬기로운경제생활</span>
+          <span class="desc">금리·환율·절세·생활 재테크 영상</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://jjagayjy.com/" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#E6F4F0" aria-hidden="true">🌿</span>
+        <span class="txt">
+          <span class="ttl">티스토리 여유로운 국내여행·생활노트</span>
+          <span class="desc">국내여행 명소와 다녀온 이야기</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="https://www.jjagasky.com/" target="_blank" rel="noopener">
+        <span class="ico" style="--tint:#FFF4D6" aria-hidden="true">✍️</span>
+        <span class="txt">
+          <span class="ttl">블로그스팟 조선소 직장인 재테크 노트</span>
+          <span class="desc">직장인 세금·재테크 노트와 무료 계산기</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p class="brand">© 2026 jjagasky</p>
+    <p>이 페이지의 쿠팡 파트너스·세시간전 링크를 통해 구매·예약하시면 일정액의 수수료를 받을 수 있으며, 상품 가격에는 영향이 없습니다.</p>
+  </footer>
+
+</div>
+</body>
+</html>
